@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ناشناس هادی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0e13;
+    --ink-2:#12161d;
+    --parchment:#ece3cd;
+    --parchment-dim:#c9bfa4;
+    --wax:#8c1f3b;
+    --wax-light:#b32f4f;
+    --gold:#c8a24a;
+    --gold-dim:#8a713a;
+    --teal:#2c4552;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Vazirmatn', sans-serif;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(140,31,59,0.12), transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(44,69,82,0.25), transparent 55%),
+      var(--ink);
+    color:var(--parchment);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+    position:relative;
+    padding:24px;
+  }
+
+  /* floating embers */
+  .embers{position:fixed; inset:0; pointer-events:none; z-index:0;}
+  .ember{
+    position:absolute; bottom:-20px;
+    width:4px; height:4px; border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 8px 2px rgba(200,162,74,0.6);
+    opacity:0;
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:0.9; }
+    90%{ opacity:0.4; }
+    100%{ transform:translateY(-110vh) translateX(var(--drift,20px)); opacity:0; }
+  }
+
+  .stage{
+    position:relative; z-index:1;
+    width:100%; max-width:480px;
+  }
+
+  /* header */
+  .brand{
+    text-align:center;
+    margin-bottom:26px;
+  }
+  .brand .eyebrow{
+    letter-spacing:.35em;
+    font-size:11px;
+    color:var(--gold-dim);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .brand h1{
+    font-size:44px;
+    font-weight:900;
+    color:var(--parchment);
+    text-shadow:0 0 26px rgba(200,162,74,0.25);
+    letter-spacing:1px;
+  }
+  .brand h1 span{ color:var(--wax-light); }
+  .brand p{
+    margin-top:10px;
+    color:var(--parchment-dim);
+    font-size:14px;
+    font-weight:400;
+  }
+
+  /* envelope card */
+  .envelope{
+    position:relative;
+    background:linear-gradient(180deg,#161b23,#0f131a);
+    border:1px solid rgba(200,162,74,0.18);
+    border-radius:14px;
+    padding:34px 28px 28px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.03);
+    animation:open .8s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes open{
+    0%{ transform:translateY(18px) scale(.97); opacity:0; }
+    100%{ transform:translateY(0) scale(1); opacity:1; }
+  }
+  .envelope::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:14px;
+    padding:1px;
+    background:linear-gradient(135deg, rgba(200,162,74,0.35), transparent 30%, transparent 70%, rgba(140,31,59,0.35));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events:none;
+  }
+
+  label{
+    display:block;
+    font-size:13px;
+    color:var(--gold);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .field{ margin-bottom:20px; }
+  input[type=text], textarea{
+    width:100%;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(236,227,205,0.14);
+    border-radius:10px;
+    color:var(--parchment);
+    font-family:inherit;
+    font-size:15px;
+    padding:13px 14px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+    resize:vertical;
+  }
+  textarea{ min-height:120px; line-height:1.8; }
+  input[type=text]::placeholder, textarea::placeholder{ color:rgba(201,191,164,0.45); }
+  input[type=text]:focus, textarea:focus{
+    border-color:var(--gold-dim);
+    background:rgba(255,255,255,0.05);
+    box-shadow:0 0 0 3px rgba(200,162,74,0.1);
+  }
+  .counter{
+    text-align:left;
+    font-size:11px;
+    color:var(--parchment-dim);
+    margin-top:6px;
+  }
+
+  /* seal button */
+  .seal-wrap{ display:flex; justify-content:center; margin-top:26px; }
+  .seal{
+    position:relative;
+    width:120px; height:120px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    background:
+      radial-gradient(circle at 32% 28%, var(--wax-light), var(--wax) 55%, #5c1327 100%);
+    box-shadow:0 10px 24px -8px rgba(140,31,59,0.7), inset 0 2px 4px rgba(255,255,255,0.25), inset 0 -6px 10px rgba(0,0,0,0.35);
+    color:var(--parchment);
+    font-family:inherit;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.5px;
+    transition:transform .15s ease;
+  }
+  .seal:hover{ transform:scale(1.04); }
+  .seal:active{ transform:scale(.94); }
+  .seal:disabled{ opacity:.55; cursor:default; transform:none; }
+  .seal .ring{
+    position:absolute; inset:6px;
+    border-radius:50%;
+    border:1.5px dashed rgba(236,227,205,0.35);
+  }
+
+  .status{
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+    min-height:18px;
+    color:var(--gold);
+  }
+  .status.err{ color:var(--wax-light); }
+
+  .footnote{
+    text-align:center;
+    margin-top:22px;
+    font-size:12px;
+    color:rgba(201,191,164,0.4);
+  }
+
+  /* success state */
+  .sent-mark{
+    display:none;
+    text-align:center;
+    padding:20px 0 6px;
+  }
+  .sent-mark.show{ display:block; animation:open .5s ease both; }
+  .sent-mark .stamp{
+    width:74px; height:74px; border-radius:50%; margin:0 auto 14px;
+    background:radial-gradient(circle at 35% 30%, var(--wax-light), var(--wax));
+    display:flex; align-items:center; justify-content:center;
+    font-size:30px; box-shadow:0 8px 18px -6px rgba(140,31,59,.6);
+  }
+  .sent-mark h3{ font-size:19px; margin-bottom:6px; }
+  .sent-mark p{ color:var(--parchment-dim); font-size:13px; margin-bottom:18px; }
+  .again-btn{
+    background:transparent; border:1px solid rgba(200,162,74,0.4);
+    color:var(--gold); padding:9px 18px; border-radius:999px; cursor:pointer;
+    font-family:inherit; font-size:13px; transition:.2s;
+  }
+  .again-btn:hover{ background:rgba(200,162,74,0.1); }
+
+  /* ===== admin panel ===== */
+  .admin{
+    display:none;
+    width:100%; max-width:640px;
+    position:relative; z-index:1;
+  }
+  .admin.show{ display:block; animation:open .5s ease both; }
+  .admin-top{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px; flex-wrap:wrap; gap:10px;
+  }
+  .admin-top h2{ font-size:22px; font-weight:800; }
+  .admin-top h2 span{ color:var(--gold); }
+  .admin-actions{ display:flex; gap:8px; }
+  .pill-btn{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(236,227,205,0.15);
+    color:var(--parchment);
+    padding:8px 14px; border-radius:999px; cursor:pointer;
+    font-family:inherit; font-size:12.5px; transition:.2s;
+  }
+  .pill-btn:hover{ border-color:var(--gold-dim); color:var(--gold); }
+
+  .msg-list{ display:flex; flex-direction:column; gap:12px; max-height:70vh; overflow-y:auto; padding-left:4px; }
+  .msg-list::-webkit-scrollbar{ width:6px; }
+  .msg-list::-webkit-scrollbar-thumb{ background:rgba(200,162,74,0.3); border-radius:3px; }
+
+  .msg-card{
+    background:linear-gradient(180deg,#161b23,#0f131a);
+    border:1px solid rgba(236,227,205,0.1);
+    border-radius:12px;
+    padding:16px 18px;
+    position:relative;
+  }
+  .msg-card .meta{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:10px; font-size:12px; color:var(--gold);
+  }
+  .msg-card .meta .who{ font-weight:700; }
+  .msg-card .meta .when{ color:var(--parchment-dim); direction:ltr; unicode-bidi:embed; }
+  .msg-card .body{ line-height:1.9; font-size:14.5px; white-space:pre-wrap; word-break:break-word; }
+  .msg-card .del{
+    position:absolute; top:12px; left:12px;
+    background:none; border:none; color:rgba(201,191,164,0.35);
+    cursor:pointer; font-size:15px; transition:.2s;
+  }
+  .msg-card .del:hover{ color:var(--wax-light); }
+
+  .empty{
+    text-align:center; padding:50px 10px; color:var(--parchment-dim); font-size:14px;
+  }
+
+  @media (max-width:480px){
+    .brand h1{ font-size:34px; }
+    .envelope{ padding:26px 18px 22px; }
+    .seal{ width:100px; height:100px; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="embers" id="embers"></div>
+
+<div class="stage" id="sendStage">
+  <div class="brand">
+    <span class="eyebrow">پیام محرمانه</span>
+    <h1>ناشناس <span>هادی</span></h1>
+    <p>هرچی تو دلته بنویس؛ هیچکس نمی‌فهمه کی بودی.</p>
+  </div>
+
+  <div class="envelope">
+    <div id="formPart">
+      <div class="field">
+        <label for="fromName">اسمت چیه؟</label>
+        <input type="text" id="fromName" placeholder="مثلاً یه دوست قدیمی…" maxlength="60" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="msgBody">پیامت</label>
+        <textarea id="msgBody" placeholder="هرچی می‌خوای بگی همینجا بنویس…" maxlength="1000"></textarea>
+        <div class="counter"><span id="cnt">0</span>/1000</div>
+      </div>
+
+      <div class="seal-wrap">
+        <button class="seal" id="sendBtn"><span class="ring"></span>مهر و ارسال</button>
+      </div>
+      <div class="status" id="statusText"></div>
+    </div>
+
+    <div class="sent-mark" id="sentMark">
+      <div class="stamp">✓</div>
+      <h3>ثبت شد</h3>
+      <p>پیامت رسید، بی هیچ ردی از تو.</p>
+      <button class="again-btn" id="againBtn">ارسال یه پیام دیگه</button>
+    </div>
+  </div>
+
+  <p class="footnote">ناشناس هادی · فقط اسم و زمان ثبت می‌مونه</p>
+</div>
+
+<div class="admin" id="adminStage">
+  <div class="admin-top">
+    <h2>پنل <span>ناشناس هادی</span></h2>
+    <div class="admin-actions">
+      <button class="pill-btn" id="refreshBtn">به‌روزرسانی</button>
+      <button class="pill-btn" id="backBtn">بازگشت</button>
+    </div>
+  </div>
+  <div class="msg-list" id="msgList"></div>
+</div>
+
+<script>
+// ---------- ambient embers ----------
+const emberHost = document.getElementById('embers');
+for(let i=0;i<26;i++){
+  const e = document.createElement('div');
+  e.className = 'ember';
+  const left = Math.random()*100;
+  const dur = 8 + Math.random()*10;
+  const delay = Math.random()*10;
+  const drift = (Math.random()*60-30)+'px';
+  e.style.left = left+'vw';
+  e.style.animationDuration = dur+'s';
+  e.style.animationDelay = delay+'s';
+  e.style.setProperty('--drift', drift);
+  emberHost.appendChild(e);
+}
+
+// ---------- elements ----------
+const sendStage = document.getElementById('sendStage');
+const adminStage = document.getElementById('adminStage');
+const fromName = document.getElementById('fromName');
+const msgBody = document.getElementById('msgBody');
+const cnt = document.getElementById('cnt');
+const sendBtn = document.getElementById('sendBtn');
+const statusText = document.getElementById('statusText');
+const formPart = document.getElementById('formPart');
+const sentMark = document.getElementById('sentMark');
+const againBtn = document.getElementById('againBtn');
+const msgList = document.getElementById('msgList');
+const refreshBtn = document.getElementById('refreshBtn');
+const backBtn = document.getElementById('backBtn');
+
+const ADMIN_CODE = '/adminhadi';
+
+msgBody.addEventListener('input', ()=>{
+  cnt.textContent = msgBody.value.length;
+});
+
+function checkSecret(value){
+  if(value.trim() === ADMIN_CODE){
+    openAdmin();
+    return true;
+  }
+  return false;
+}
+fromName.addEventListener('input', (e)=>{
+  if(checkSecret(e.target.value)) e.target.value='';
+});
+msgBody.addEventListener('input', (e)=>{
+  if(checkSecret(e.target.value)){ e.target.value=''; cnt.textContent='0'; }
+});
+
+function openAdmin(){
+  sendStage.style.display = 'none';
+  adminStage.classList.add('show');
+  loadMessages();
+}
+function closeAdmin(){
+  adminStage.classList.remove('show');
+  sendStage.style.display = 'block';
+}
+backBtn.addEventListener('click', closeAdmin);
+refreshBtn.addEventListener('click', loadMessages);
+
+// ---------- sending ----------
+sendBtn.addEventListener('click', async ()=>{
+  const name = fromName.value.trim();
+  const body = msgBody.value.trim();
+  statusText.className = 'status';
+  if(!name){ statusText.textContent = 'اسمتو بنویس اول.'; statusText.className='status err'; return; }
+  if(!body){ statusText.textContent = 'یه پیام بنویس که بفرستی.'; statusText.className='status err'; return; }
+
+  sendBtn.disabled = true;
+  statusText.textContent = 'در حال مهر کردن…';
+
+  const now = new Date();
+  const id = 'msg:' + now.getTime() + '-' + Math.random().toString(36).slice(2,8);
+  const payload = {
+    name: name,
+    body: body,
+    ts: now.toISOString()
+  };
+
+  try{
+    const res = await window.storage.set(id, JSON.stringify(payload), true);
+    if(!res){ throw new Error('no result'); }
+    formPart.style.display = 'none';
+    sentMark.classList.add('show');
+  }catch(err){
+    statusText.textContent = 'یه مشکلی پیش اومد، دوباره امتحان کن.';
+    statusText.className = 'status err';
+  }finally{
+    sendBtn.disabled = false;
+  }
+});
+
+againBtn.addEventListener('click', ()=>{
+  fromName.value=''; msgBody.value=''; cnt.textContent='0';
+  statusText.textContent='';
+  sentMark.classList.remove('show');
+  formPart.style.display='block';
+});
+
+// ---------- admin: load messages ----------
+function formatDate(iso){
+  try{
+    const d = new Date(iso);
+    return new Intl.DateTimeFormat('fa-IR', {dateStyle:'medium', timeStyle:'short'}).format(d);
+  }catch(e){ return iso; }
+}
+
+async function loadMessages(){
+  msgList.innerHTML = '<div class="empty">در حال بارگذاری…</div>';
+  try{
+    const listRes = await window.storage.list('msg:', true);
+    const keys = (listRes && listRes.keys) ? listRes.keys : [];
+    if(keys.length === 0){
+      msgList.innerHTML = '<div class="empty">هنوز پیامی نرسیده.</div>';
+      return;
+    }
+    const items = [];
+    for(const k of keys){
+      try{
+        const r = await window.storage.get(k, true);
+        if(r && r.value){
+          const parsed = JSON.parse(r.value);
+          items.push({key:k, ...parsed});
+        }
+      }catch(e){ /* skip broken entries */ }
+    }
+    items.sort((a,b)=> new Date(b.ts) - new Date(a.ts));
+    renderMessages(items);
+  }catch(err){
+    msgList.innerHTML = '<div class="empty">خطا در بارگذاری پیام‌ها.</div>';
+  }
+}
+
+function renderMessages(items){
+  if(items.length === 0){
+    msgList.innerHTML = '<div class="empty">هنوز پیامی نرسیده.</div>';
+    return;
+  }
+  msgList.innerHTML = '';
+  for(const item of items){
+    const card = document.createElement('div');
+    card.className = 'msg-card';
+    card.innerHTML = `
+      <button class="del" title="حذف" data-key="${item.key}">✕</button>
+      <div class="meta">
+        <span class="who">${escapeHtml(item.name || 'بی‌نام')}</span>
+        <span class="when">${formatDate(item.ts)}</span>
+      </div>
+      <div class="body">${escapeHtml(item.body || '')}</div>
+    `;
+    msgList.appendChild(card);
+  }
+  msgList.querySelectorAll('.del').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const key = btn.getAttribute('data-key');
+      btn.disabled = true;
+      try{
+        await window.storage.delete(key, true);
+        loadMessages();
+      }catch(e){ btn.disabled = false; }
+    });
+  });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+</script>
+</body>
+</html>
